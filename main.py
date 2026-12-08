@@ -30,6 +30,8 @@ def main():
     text = CALL
     assert 1 <= len(text) <= 400, f"entry is {len(text)} chars, gate is 1-400"
     assert text.strip(), "entry must not be only whitespace"
+    sentences = [s for s in text.split(".") if s.strip()]
+    assert len(sentences) == 2, f"entry must be 2 sentences, got {len(sentences)}"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
